@@ -16,3 +16,9 @@ jobs:
         with:
           skip-test: true
 
+      - name: Check types
+        run: bun run typecheck
+
+      - name: Check format
+        run: bun run fmt
+

@@ -1,24 +1,19 @@
-FROM oven/bun@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS build
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS build
 
 WORKDIR /app
 
 # Cache packages installation
 COPY package.json package.json
-COPY bun.lock bun.lock
+COPY bun.lock tsconfig.json ./
 
-RUN bun install
+RUN bun install --frozen-lockfile
 
 COPY ./src ./src
 
 ENV NODE_ENV=production
 
-RUN bun build \
-    --compile \
-    --minify-whitespace \
-    --minify-syntax \
-    --target bun \
-    --outfile server \
-    ./src/index.ts
+# Compile ahead of time to machine code. Type errors fail the build.
+RUN bun compile --outfile server ./src/index.ts
 
 FROM gcr.io/distroless/base@sha256:923cd61432dc06a56a66d41059814c462411d341c2e5aec92f3f281667a6dd69
 

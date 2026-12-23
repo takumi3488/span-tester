@@ -97,17 +97,17 @@ Access Jaeger UI at http://localhost:16686
 ## Code Quality
 
 ```bash
-# Format and lint check
-bunx @biomejs/biome check .
+# Format check
+bun run fmt
 
 # Code formatting
-bunx @biomejs/biome format --write .
+bun run fmt:fix
 
 # Run linting
-bunx @biomejs/biome lint .
+bun run lint
 
 # Type checking
-bunx tsc --noEmit
+bun run typecheck
 ```
 
 ## Project Structure
@@ -119,7 +119,7 @@ span-tester/
 ├── compose.yml           # Docker Compose configuration
 ├── Dockerfile           # Application container definition
 ├── Taskfile.yml         # Task automation configuration
-├── biome.json           # Code formatting/linting configuration
+├── bunfig.toml          # Code formatting configuration
 ├── package.json         # Project configuration and dependencies
 ├── CLAUDE.md            # Claude Code guidance
 └── README.md            # This file
