@@ -4,8 +4,11 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"dev": "bun run --watch src/index.ts",
-    "lint": "biome check ./src",
-    "lint:fix": "biome format ./src --write"
+		"fmt": "bun fmt --no-script --check",
+		"fmt:fix": "bun fmt --no-script",
+		"lint": "bun lint --no-script",
+		"lint:fix": "bun lint --no-script --fix",
+		"typecheck": "bun check"
 	},
 	"dependencies": {
 		"@elysiajs/opentelemetry": "^1.3.1",
@@ -20,7 +23,6 @@
 		"elysia": "latest"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
 		"bun-types": "latest"
 	},
 	"module": "src/index.js"

@@ -18,10 +18,9 @@ This is an OpenTelemetry tracing test application built with Bun and Elysia fram
 - `task verify-spans` - Verify spans were received by Jaeger
 
 ### Code Quality
-- `bunx @biomejs/biome check .` - Run format and lint checks
-- `bunx @biomejs/biome format --write .` - Format code
-- `bunx @biomejs/biome lint .` - Run linting
-- `bunx tsc --noEmit` - Type check TypeScript code
+- `bun run fmt` / `bun run fmt:fix` - Check / apply formatting with `bun fmt`
+- `bun run lint` / `bun run lint:fix` - Lint with `bun lint` / with auto-fix
+- `bun run typecheck` - Type check TypeScript code with `bun check`
 
 ### Monitoring
 - Jaeger UI: `http://localhost:16686` (service name: `span-tester`)
@@ -42,7 +41,7 @@ This is an OpenTelemetry tracing test application built with Bun and Elysia fram
 - `src/index.ts` - Main application with HTTP endpoints and OpenTelemetry setup
 - `compose.yml` - Docker Compose configuration for app and Jaeger
 - `Taskfile.yml` - Task automation for testing and deployment
-- `biome.json` - Code formatting and linting configuration
+- `bunfig.toml` - Code formatting configuration
 
 ### Key Endpoints
 - `GET /` - Health check endpoint
@@ -50,8 +49,8 @@ This is an OpenTelemetry tracing test application built with Bun and Elysia fram
 
 ## Code Style
 - **Formatting**: Tabs for indentation, double quotes for strings
-- **Linting**: Biome recommended rules with strict TypeScript
-- **Imports**: Auto-organized by Biome
+- **Linting**: `bun lint` default rules with strict TypeScript
+- **Imports**: Auto-sorted by `bun fmt`
 
 ## Testing Workflow
 1. Start services: `task up`
